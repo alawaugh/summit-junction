@@ -178,7 +178,7 @@ const message=()=>`I made it to Summit Junction! My gift pick: ${giftName()}. Tr
 /* ---------- engine ---------- */
 const game=document.getElementById('game'),KEY='summit-junction-v1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({st,past}))}catch{}};
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify({st,past}))}catch{}};
 const pic=(k,box)=>`<svg viewBox="${box}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${typeof art[k]==='function'?art[k]():'<path d="M0-200h360V0H0z" fill="#4f98a0"/>'+art[k]}</svg>`;
 let opts=[];
 const draw=()=>{const s=SC[st.at]();opts=s.o||[];
@@ -199,6 +199,6 @@ game.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b
  if(st.at==='look'&&o.to==='signs'){const idea=st.idea;st={...past.pop(),idea}}
  else{past.push({...st});st={...st,...o.set,at:o.to}}
  draw();focus()});
-try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&SC[d.st.at]&&Array.isArray(d.past)){st={...EMPTY,...d.st};past=d.past}}catch{}
+try{const d=JSON.parse(sessionStorage.getItem(KEY));if(d&&SC[d.st.at]&&Array.isArray(d.past)){st={...EMPTY,...d.st};past=d.past}}catch{}
 try{draw()}catch{st={...EMPTY};past=[];draw()}
 }</script></body></html>
